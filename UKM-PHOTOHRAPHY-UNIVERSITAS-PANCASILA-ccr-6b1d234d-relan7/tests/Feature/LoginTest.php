@@ -10,7 +10,7 @@ it('menampilkan halaman login terpisah', function () {
         ->assertSee('Masukkan email dan password akunmu.')
         ->assertDontSee('Masuk ke panel PhotoUP')
         ->assertDontSee('Calon anggota')
-        ->assertSee('Kembali ke website');
+        ->assertSee('class="site-header"', false); // bar atas sama dengan website
 });
 
 it('password awalnya tertutup dan tombol mata bisa menampilkannya', function () {

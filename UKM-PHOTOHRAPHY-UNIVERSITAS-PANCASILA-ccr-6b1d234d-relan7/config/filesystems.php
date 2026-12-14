@@ -41,7 +41,8 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            // alamat relatif: foto tetap tampil walau situs dibuka dari alamat/port lain (mis. 127.0.0.1:9000)
+            'url' => '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

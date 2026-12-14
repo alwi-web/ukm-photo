@@ -163,10 +163,7 @@ p {
 }
 
 .brand b {
-  padding: 0 6px;
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--on-accent);
+  font-weight: inherit;
 }
 
 /* ---------- Hero (beranda) ---------- */

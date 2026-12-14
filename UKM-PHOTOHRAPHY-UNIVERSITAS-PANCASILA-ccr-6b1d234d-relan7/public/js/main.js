@@ -196,3 +196,13 @@ document.addEventListener("DOMContentLoaded", () => {
   initReveal();
   initGallery();
 });
+
+// ---------- tombol mode gelap ----------
+(function () {
+  var btn = document.getElementById("themeToggle");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var dark = document.documentElement.classList.toggle("dark");
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  });
+})();

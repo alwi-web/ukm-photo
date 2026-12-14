@@ -5,6 +5,7 @@ use App\Enums\Role;
 use App\Enums\UserStatus;
 use App\Filament\Resources\Registrations\Pages\ListRegistrations;
 use App\Models\Registration;
+use Illuminate\Support\Str;
 use App\Models\User;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Support\Facades\Hash;
@@ -27,7 +28,7 @@ describe('halaman daftar terpisah', function () {
         $this->get('/daftar')
             ->assertOk()
             ->assertSee('Daftar Calon Anggota')
-            ->assertSee('Kembali ke website')
+            ->assertSee('class="site-header"', false)
             ->assertDontSee('Pendaftaran Kaderisasi')
             ->assertSee('Saya belum pernah mendaftar di PhotoUP.')
             ->assertSee('name="name"', false)
@@ -62,8 +63,11 @@ describe('halaman daftar terpisah', function () {
     });
 
     it('formulir daftar dan login tidak memakai teks contoh di dalam isian', function () {
-        $this->get('/daftar')->assertDontSee('placeholder=', false);
-        $this->get('/login')->assertDontSee('placeholder=', false);
+        // bar atas (pencarian karya) boleh punya placeholder; yang dicek hanya formulirnya
+        foreach (['/daftar', '/login'] as $url) {
+            $main = Str::after($this->get($url)->getContent(), '<main');
+            expect($main)->not->toContain('placeholder=');
+        }
     });
 
     it('menyimpan pendaftar calon anggota baru', function () {

@@ -72,7 +72,7 @@ class ParticipantsRelationManager extends RelationManager
                     ->label('Tambah Peserta')
                     ->preloadRecordSelect()
                     ->recordSelectSearchColumns(['name', 'npm'])
-                    ->recordSelectOptionsQuery(fn (Builder $query) => $query->where('status', UserStatus::Active))
+                    ->recordSelectOptionsQuery(fn (Builder $query) => $query->where('users.status', UserStatus::Active))
                     ->schema(fn (AttachAction $action) => [
                         $action->getRecordSelect(),
                         Select::make('status')

@@ -12,61 +12,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ asset('css/style.css') }}" />
   <link rel="stylesheet" href="{{ asset('css/site.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/dark.css') }}" />
+  {{-- tema disimpan di localStorage 'theme' (sama dengan panel Filament) --}}
+  <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||((!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')})()</script>
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a href="{{ route('home') }}" class="brand" aria-label="{{ $profile->name }} — beranda">
-        <img src="{{ asset('images/photoup-logo.svg') }}" alt="" width="34" height="34" />
-        <span>PHOTO <b>UP</b></span>
-      </a>
-      <nav class="site-nav" aria-label="Menu utama">
-        <a href="{{ route('profile') }}" @class(['active' => request()->routeIs('profile')])>Profil</a>
-        <a href="{{ route('gallery') }}" @class(['active' => request()->routeIs('gallery')])>Galeri</a>
-        <a href="{{ route('home') }}#kegiatan">Kegiatan</a>
-        <a href="{{ route('home') }}#kontak">Kontak</a>
-      </nav>
-      <div class="site-actions">
-        <button type="button" class="icon-btn" id="searchToggle" aria-expanded="false" aria-controls="searchBar" aria-label="Cari karya">
-          <x-glyph name="search" :size="18" />
-        </button>
-        <a href="{{ route('login') }}" class="site-login">Masuk</a>
-        <a href="{{ route('register.show') }}" class="btn btn-sm">Daftar</a>
-      </div>
-    </div>
-    {{-- pencarian karya: dibuka dari ikon kaca pembesar, hasilnya di halaman Galeri --}}
-    <form class="search-bar" id="searchBar" action="{{ route('gallery') }}" method="GET" role="search" hidden>
-      <label for="searchInput" class="sr-only">Cari karya atau fotografer</label>
-      <x-glyph name="search" :size="18" />
-      <input type="search" id="searchInput" name="q" value="{{ $search ?? '' }}" placeholder="Cari judul karya atau nama fotografer" autocomplete="off" />
-      <button type="submit" class="btn btn-sm">Cari</button>
-    </form>
-  </header>
+  @include('partials.site-header')
 
   <main>
     @yield('content')
   </main>
 
   <footer class="site-footer">
-    <div class="container site-footer-inner">
-      <div>
-        <a href="{{ route('home') }}" class="brand">
-          <img src="{{ asset('images/photoup-logo.svg') }}" alt="" width="30" height="30" />
-          <span>PHOTO <b>UP</b></span>
-        </a>
-        <p>UKM Fotografi Universitas Pancasila</p>
-      </div>
-      <nav aria-label="Menu bawah">
-        <a href="{{ route('profile') }}">Profil</a>
-        <a href="{{ route('gallery') }}">Galeri</a>
-        <a href="{{ route('home') }}#kegiatan">Kegiatan</a>
-        <a href="{{ route('home') }}#kontak">Kontak</a>
-        <a href="{{ route('register.show') }}">Daftar Calon Anggota</a>
-      </nav>
-      <p class="copy">&copy; {{ now()->year }} {{ $profile->name }}</p>
-    </div>
+    <p class="copy">&copy; {{ now()->year }} {{ $profile->name }} · UKM Fotografi Universitas Pancasila</p>
   </footer>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">

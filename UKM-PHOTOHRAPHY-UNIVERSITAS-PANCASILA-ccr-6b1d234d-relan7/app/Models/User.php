@@ -49,6 +49,17 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         ];
     }
 
+    protected static function booted(): void
+    {
+        // foto profil diganti atau dihapus: buang file lamanya supaya penyimpanan tidak penuh
+        static::updated(function (User $user) {
+            $old = $user->getOriginal('photo');
+            if ($user->wasChanged('photo') && filled($old)) {
+                Storage::disk('public')->delete($old);
+            }
+        });
+    }
+
     public function canAccessPanel(Panel $panel): bool
     {
         return $this->status === UserStatus::Active && $panel->getId() === $this->role->panel();

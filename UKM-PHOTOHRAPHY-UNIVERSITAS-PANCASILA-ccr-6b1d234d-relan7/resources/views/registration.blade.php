@@ -15,10 +15,12 @@
   @else
     <form class="auth-form" id="registerForm" method="POST" action="{{ route('register') }}">
       @csrf
+      @include('partials.register-switch')
       <h2>Daftar Calon Anggota</h2>
       <p class="auth-sub">
         Khusus mahasiswa Universitas Pancasila yang belum pernah mengikuti kaderisasi UKM Fotografi.
         Pengurus akan menghubungimu lewat WhatsApp untuk info selanjutnya.
+        Sudah jadi anggota aktif? Pilih <a href="{{ route('register.active') }}">Sudah anggota aktif</a>.
       </p>
 
       @if ($errors->any())

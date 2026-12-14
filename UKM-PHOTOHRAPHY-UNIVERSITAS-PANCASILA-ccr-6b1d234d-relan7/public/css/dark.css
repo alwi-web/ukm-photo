@@ -1,0 +1,42 @@
+/* ---------- Mode gelap website (aktif bila <html class="dark">) ---------- */
+html.dark {
+  color-scheme: dark;
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --text: #f2f2f0;
+  --line: #2a2a2a;
+  --line-strong: #3a3a3a;
+  --accent: #f2f2f0;
+  --accent-dark: #ffffff;
+  --accent-soft: #222222;
+  --on-accent: #111111;
+  --mint-soft: #13281c;
+  --pill: #262626;
+  --muted: #a3a3a0;
+  --chart-line: #3a3a3a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 24px 48px -20px rgba(0, 0, 0, 0.8);
+}
+html.dark body { background: var(--bg); color: var(--text); }
+html.dark .site-header { background: rgba(15, 15, 15, 0.86); }
+html.dark .hero-grid-bg {
+  background:
+    linear-gradient(#262626 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, #262626 1px, transparent 1px) 0 0 / 48px 48px;
+}
+html.dark .card-vision,
+html.dark .card-mission { background: linear-gradient(160deg, #262626, var(--surface) 70%); }
+html.dark .chip:hover,
+html.dark .password-toggle:hover { background: #262626; }
+html.dark .btn-outline { border-color: var(--text); color: var(--text); }
+html.dark .btn-outline:hover { background: var(--text); color: #111; }
+html.dark .collage .spark { stroke: var(--text); }
+html.dark .brand img { filter: invert(1); }
+html.dark img[src$="photoup-logo.svg"] { filter: invert(1); }
+html.dark input, html.dark select, html.dark textarea { background: var(--surface); color: var(--text); }
+
+/* tombol ganti tema */
+.theme-toggle .icon-sun { display: none; }
+html.dark .theme-toggle .icon-sun { display: inline; }
+html.dark .theme-toggle .icon-moon { display: none; }
+html.dark .pill { color: #d4d4d0; }

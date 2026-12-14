@@ -38,11 +38,12 @@ body {
   background: rgba(243, 243, 240, 0.86);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid var(--line-strong); /* pembatas dengan isi halaman */
   transition: box-shadow 0.2s;
 }
 
 .site-header.scrolled {
-  box-shadow: 0 1px 0 var(--line), 0 10px 24px -18px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.35);
 }
 
 .site-header-inner {
@@ -631,53 +632,53 @@ body {
   color: var(--muted);
 }
 
+/* Galeri: judul, pencarian, dan filter kategori di tengah */
+.page-head-center {
+  text-align: center;
+}
+
+.page-head-center > p,
+.page-head-center .gallery-search {
+  margin-inline: auto;
+}
+
+.gallery-page .filters {
+  justify-content: center;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* layar kecil: filter bisa digeser, jadi mulai dari kiri supaya "Semua" tidak terpotong */
+@media (max-width: 640px) {
+  .gallery-page .filters {
+    justify-content: flex-start;
+  }
+}
+
+.search-result-center {
+  text-align: center;
+}
+
 .search-result a {
   margin-left: 8px;
   color: var(--text);
   font-weight: 600;
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer: cukup copyright ---------- */
 .site-footer {
   margin-top: 96px;
-  padding: 32px 0;
+  padding: 20px 16px;
   border-top: 1px solid var(--line);
   background: var(--surface);
-  font-size: 0.9rem;
-}
-
-.site-footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px 40px;
-  width: min(1060px, 100% - 32px);
-}
-
-.site-footer-inner p {
-  margin-top: 6px;
-  color: var(--muted);
-}
-
-.site-footer nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-}
-
-.site-footer nav a {
-  color: var(--text);
-  text-decoration: none;
-}
-
-.site-footer nav a:hover {
-  text-decoration: underline;
+  font-size: 0.85rem;
+  text-align: center;
 }
 
 .site-footer .copy {
-  flex-basis: 100%;
   margin: 0;
+  color: var(--muted);
 }
 
 /* ---------- Tablet ---------- */

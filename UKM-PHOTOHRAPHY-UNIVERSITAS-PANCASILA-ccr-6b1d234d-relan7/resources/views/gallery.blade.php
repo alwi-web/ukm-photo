@@ -3,7 +3,7 @@
 @section('title', 'Galeri')
 
 @section('content')
-  <section class="page-head container">
+  <section class="page-head page-head-center container">
     <span class="pill">Galeri</span>
     <h1>Karya Anggota</h1>
     <p>Karya pilihan kurator. Klik foto untuk melihat cerita dan pengaturan kameranya.</p>
@@ -17,7 +17,7 @@
 
   <section class="container gallery-page">
     @if ($search !== '')
-      <p class="search-result">
+      <p class="search-result search-result-center">
         {{ $artworks->count() }} karya untuk <strong>“{{ $search }}”</strong>
         <a href="{{ route('gallery') }}">Hapus pencarian</a>
       </p>

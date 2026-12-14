@@ -12,6 +12,9 @@
     <h2>Login</h2>
     <p class="auth-sub">Masukkan email dan password akunmu.</p>
 
+    @if (session('status'))
+      <p class="notice notice-success" role="status">{{ session('status') }}</p>
+    @endif
     @if ($errors->any())
       <p class="notice notice-error" role="alert">{{ $errors->first() }}</p>
     @endif
@@ -33,16 +36,17 @@
       </div>
     </div>
 
-    <div class="field field-check">
+    <div class="field field-check field-check-split">
       <label for="remember">
         <input type="checkbox" id="remember" name="remember" value="1" @checked(old('remember')) />
         Ingat saya
       </label>
+      <a href="{{ route('password.request') }}" class="forgot-link">Lupa password?</a>
     </div>
 
     <button type="submit" class="btn btn-block">Masuk <x-glyph name="arrow-right" :size="18" /></button>
 
-    <p class="auth-note">Lupa password? Hubungi Admin UKM.</p>
+    <p class="auth-note">Anggota aktif belum punya akun? <a href="{{ route('register.active') }}">Daftar akun di sini</a></p>
   </form>
 @endsection
 

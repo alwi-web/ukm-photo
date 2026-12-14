@@ -7,14 +7,18 @@ use App\Enums\UserStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 /** Profil UKM (sejarah, visi & misi, struktur organisasi, kontak). Hanya ada satu baris. */
 class OrganizationProfile extends Model
 {
     protected $fillable = [
         'name', 'tagline', 'about', 'history', 'vision', 'missions', 'core_members', 'divisions',
-        'address', 'email', 'instagram', 'tiktok', 'phone', 'updated_by',
+        'address', 'email', 'instagram', 'tiktok', 'phone', 'member_code', 'updated_by',
     ];
+
+    /** Kode hanya untuk admin; jangan ikut terkirim ke halaman publik. */
+    protected $hidden = ['member_code'];
 
     protected function casts(): array
     {
@@ -23,6 +27,22 @@ class OrganizationProfile extends Model
             'core_members' => 'array',
             'divisions' => 'array',
         ];
+    }
+
+    /** Benar jika kode anggota aktif sudah dibuat admin dan cocok (huruf besar/kecil tidak dibedakan). */
+    public function memberCodeMatches(?string $code): bool
+    {
+        if (blank($this->member_code) || blank($code)) {
+            return false;
+        }
+
+        return hash_equals(Str::upper($this->member_code), Str::upper(trim($code)));
+    }
+
+    /** Kode acak yang mudah dibagikan, mis. PHOTOUP-7K3M9Q. */
+    public static function generateMemberCode(): string
+    {
+        return 'PHOTOUP-'.Str::upper(Str::random(6));
     }
 
     /** Ambil profil; dibuat dari isi awal di config/ukm.php jika belum ada. */

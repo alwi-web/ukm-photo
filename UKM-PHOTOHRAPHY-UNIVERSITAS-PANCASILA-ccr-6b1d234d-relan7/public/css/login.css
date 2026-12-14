@@ -176,3 +176,64 @@
     font-size: 1.6rem;
   }
 }
+
+/* ---------- Pilihan jenis pendaftaran (calon anggota / anggota aktif) ---------- */
+.register-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 22px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+
+.register-switch a {
+  padding: 9px 12px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.register-switch a:hover {
+  color: var(--text);
+}
+
+.register-switch a.active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.auth-sub a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* "Ingat saya" di kiri, "Lupa password?" di kanan */
+.auth-form .field-check-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.forgot-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.auth-form .hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.auth-note + .auth-note {
+  margin-top: 6px;
+}

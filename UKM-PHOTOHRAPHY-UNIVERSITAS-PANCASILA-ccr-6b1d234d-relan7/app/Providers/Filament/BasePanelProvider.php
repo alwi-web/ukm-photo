@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\EditProfile;
 use App\Http\Middleware\RedirectToOwnPanel;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -26,10 +27,10 @@ abstract class BasePanelProvider extends PanelProvider
             ->id($id)
             ->path($id)
             // login memakai halaman terpisah di /login (lihat LoginController)
-            ->profile(isSimple: false)
+            ->profile(EditProfile::class, isSimple: false)
             ->brandName($brandName)
             ->brandLogo(asset('images/photoup-logo.svg'))
-            ->brandLogoHeight('2.5rem')
+            ->brandLogoHeight('3rem')
             ->favicon(asset('images/photoup-logo.svg'))
             ->colors([
                 // aksen hitam, sama dengan website
@@ -47,8 +48,25 @@ abstract class BasePanelProvider extends PanelProvider
                     950 => 'oklch(0.08 0 0)',
                 ],
             ])
-            // latar panel abu-abu, sama dengan website
-            ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => '<style>.fi-body{background-color:#e9e9e7}</style>')
+            // latar panel abu-abu (sama dengan website) hanya di mode terang;
+            // mode gelap: latar gelap, logo di dalam kotak bergaris, tombol utama putih
+            ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => '<style>'
+                .'html:not(.dark) .fi-body{background-color:#e9e9e7}'
+                .'.dark .fi-body{background-color:#0f0f0f}'
+                .'.fi-logo{box-sizing:border-box;background:#fff;border:1px solid #d6d6cf;border-radius:10px;padding:2px}'
+                .'.dark .fi-logo{border-color:#3f3f46}'
+                // garis pembatas sidebar, dan antar grup menu saat sidebar diciutkan
+                .'@media (min-width:64rem){.fi-main-sidebar{border-inline-end:1px solid #d6d6cf}.dark .fi-main-sidebar{border-inline-end-color:#27272a}}'
+                .'.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-group+.fi-sidebar-group{border-top:1px solid #d6d6cf;padding-top:.75rem;margin-inline:.5rem}'
+                .'.dark .fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-group+.fi-sidebar-group{border-top-color:#3f3f46}'
+                // scrollbar menu: tipis saat sidebar terbuka, disembunyikan saat diciutkan (tetap bisa di-scroll)
+                .'.fi-sidebar-nav{scrollbar-width:thin}'
+                .'.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-nav{scrollbar-width:none}'
+                .'.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-nav::-webkit-scrollbar{display:none}'
+                .'.dark .fi-btn.fi-color-primary:not(.fi-outlined),.dark .fi-btn.fi-color.fi-color-primary:not(.fi-outlined){background-color:#f2f2f0;color:#111}'
+                .'.dark .fi-btn.fi-color-primary:not(.fi-outlined):hover{background-color:#fff}'
+                .'.dark .fi-btn.fi-color-primary:not(.fi-outlined) .fi-icon{color:#111}'
+                .'</style>')
             ->font('Plus Jakarta Sans')
             ->sidebarCollapsibleOnDesktop()
             ->middleware([

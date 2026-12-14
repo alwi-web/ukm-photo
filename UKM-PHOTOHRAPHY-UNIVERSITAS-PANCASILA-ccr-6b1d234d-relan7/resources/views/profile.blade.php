@@ -3,7 +3,7 @@
 @section('title', 'Profil')
 
 @section('content')
-  <section class="page-head container">
+  <section class="page-head page-head-center container">
     <span class="pill">Profil</span>
     <h1>Profil {{ $profile->name }}</h1>
     @if ($profile->about)
